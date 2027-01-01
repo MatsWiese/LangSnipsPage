@@ -1,0 +1,45 @@
+<!-- The medium widget as the app draws it (Shared/WidgetCardView.swift): guess first, then the reveal. -->
+<style>
+  .ls-widget { width: 100%; max-width: 340px; height: 164px; margin: 0 auto; padding: 16px; border-radius: 24px; background: #1c1c1e; color: #fff; position: relative; }
+  .ls-widget [hidden] { display: none !important; }
+  .ls-guess { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .ls-guess .ls-flag { font-size: 30px; line-height: 1; }
+  .ls-guess .ls-word { font-size: 34px; font-weight: 700; line-height: 1.1; }
+  .ls-reveal { height: 100%; display: flex; flex-direction: column; gap: 8px; }
+  .ls-reveal .ls-word { font-size: 18px; font-weight: 600; padding-right: 40px; }
+  .ls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; font-size: 15px; font-weight: 600; }
+  .ls-meaning { margin-top: auto; font-size: 18px; font-weight: 600; font-style: italic; }
+  .ls-button { border: 0; padding: 0; background: none; color: #3cd3fe; font-size: 32px; line-height: 1; border-radius: 50%; }
+  .ls-button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .ls-reveal .ls-button { position: absolute; top: 14px; right: 16px; color: #aeaeb2; font-size: 28px; }
+</style>
+<div class="ls-widget" role="group" aria-label="Example widget">
+  <div class="ls-guess">
+    <span class="ls-flag" role="img" aria-label="French">🇫🇷</span>
+    <span class="ls-word" lang="fr">Merci</span>
+    <button type="button" class="ls-button" aria-label="Reveal the meaning"><i class="bi-play-circle-fill" aria-hidden="true"></i></button>
+  </div>
+  <div class="ls-reveal" hidden>
+    <span class="ls-word" tabindex="-1">🇫🇷 <span lang="fr">Merci</span></span>
+    <button type="button" class="ls-button" aria-label="Back to the guess"><i class="bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+    <div class="ls-grid">
+      <span>🇪🇸 <span lang="es">Gracias</span></span>
+      <span>🇮🇹 <span lang="it">Grazie</span></span>
+      <span>🇯🇵 <span lang="ja">ありがとう</span></span>
+      <span>🇩🇪 <span lang="de">Danke</span></span>
+    </div>
+    <span class="ls-meaning">Thank you</span>
+  </div>
+</div>
+<script>
+  (function () {
+    var guess = document.querySelector('.ls-guess'), reveal = document.querySelector('.ls-reveal');
+    function show(isRevealed) {
+      guess.hidden = isRevealed;
+      reveal.hidden = !isRevealed;
+      (isRevealed ? reveal.querySelector('.ls-word') : guess.querySelector('button')).focus({ preventScroll: true });
+    }
+    guess.querySelector('button').addEventListener('click', function () { show(true); });
+    reveal.querySelector('button').addEventListener('click', function () { show(false); });
+  })();
+</script>
