@@ -41,7 +41,7 @@ struct PrivacyPolicy: StaticPage {
         PageText("I don't collect any data about you through the app. LangSnips has no account, no ads, no analytics and no server of its own. Your words stay on your devices and in your own iCloud.")
 
         PageSubheading("Who is responsible")
-        PageText("Frederik Wiesmann (Mats Wiese), Kirchweg 1, 79713 Bad Säckingen, Germany. Email: [\(AppInfo.supportEmail)](mailto:\(AppInfo.supportEmail))")
+        PageText("Frederik Wiesmann (Mats Wiese), Kirchweg 1, 79713 Bad Säckingen, Germany. Email: [\(AppInfo.supportEmailText)](mailto:\(AppInfo.supportEmail))")
 
         PageSubheading("Data that stays on your device")
         PageText("The app stores your vocabulary, your languages, your widget settings and the finished translations on your device, in a storage area that only the app and its widget share. If you use iCloud Backup or back up your device to a computer, this data can be part of that backup.")
@@ -85,7 +85,7 @@ struct PrivacyPolicy: StaticPage {
         PageText("Ich erhebe über die App keine Daten über dich. LangSnips hat kein Benutzerkonto, keine Werbung, keine Analyse-Dienste und keinen eigenen Server. Deine Wörter bleiben auf deinen Geräten und in deiner eigenen iCloud.")
 
         PageSubheading("Verantwortlicher")
-        PageText("Frederik Wiesmann (Mats Wiese), Kirchweg 1, 79713 Bad Säckingen, Deutschland. E-Mail: [\(AppInfo.supportEmail)](mailto:\(AppInfo.supportEmail))")
+        PageText("Frederik Wiesmann (Mats Wiese), Kirchweg 1, 79713 Bad Säckingen, Deutschland. E-Mail: [\(AppInfo.supportEmailText)](mailto:\(AppInfo.supportEmail))")
 
         PageSubheading("Daten, die auf deinem Gerät bleiben")
         PageText("Die App speichert deinen Wortschatz, deine Sprachen, deine Widget-Einstellungen und die fertigen Übersetzungen auf deinem Gerät, in einem Speicherbereich, den sich nur die App und ihr Widget teilen. Wenn du iCloud-Backup nutzt oder dein Gerät auf einem Computer sicherst, können diese Daten Teil der Sicherung sein.")

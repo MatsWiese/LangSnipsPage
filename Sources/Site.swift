@@ -24,7 +24,10 @@ enum AppInfo {
     /// Empty: the hero shows "Coming soon" instead of the App Store badge.
     static let appStoreURL = ""
 
-    static let supportEmail = "wiesmann@matswiese.app"
+    static let supportEmail = "langsnips@matswiese.app"
+
+    /// The address as visible text. Only the mailto links use the real one.
+    static let supportEmailText = supportEmail.replacingOccurrences(of: "@", with: "(at)")
 
     // Cyan is the app's accent in dark mode, yellow comes from the app icon.
     static let accent = "#3cd3fe"

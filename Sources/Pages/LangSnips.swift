@@ -157,7 +157,7 @@ struct LangSnips: StaticPage {
             Text("Questions or feedback?")
                 .font(.title3)
                 .foregroundStyle(AppInfo.accent)
-            PageText("Found a bug, miss something or need help? Write to me: [\(AppInfo.supportEmail)](mailto:\(AppInfo.supportEmail))")
+            PageText("Found a bug, miss something or need help? Write to me: [\(AppInfo.supportEmailText)](mailto:\(AppInfo.supportEmail))")
         }
         .background("#000000")
         .padding(.vertical, 20)

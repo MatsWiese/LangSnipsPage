@@ -27,7 +27,7 @@ struct LegalNotice: StaticPage {
                 .foregroundStyle(.light)
             Text("79713 Bad Säckingen")
                 .foregroundStyle(.light)
-            Text("wiesmann(at)matswiese.app")
+            Text(AppInfo.supportEmailText)
                 .foregroundStyle(.light)
                 .margin(.top, 10)
 
