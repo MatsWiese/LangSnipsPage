@@ -1,7 +1,7 @@
 import Foundation
 import Ignite
 
-// The three text styles the support and privacy pages are made of.
+// The three text styles the privacy page is made of.
 // `PageText` takes Markdown, for links.
 
 struct PageHeading: HTML {

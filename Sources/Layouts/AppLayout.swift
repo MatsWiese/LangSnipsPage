@@ -15,7 +15,7 @@ struct TextLink: Style {
 }
 
 /// Layout for the LangSnips app site (the app page at the subdomain root and its
-/// sub-pages: Support, Privacy Policy, Impressum). The left-side brand
+/// sub-pages: Privacy Policy, Impressum, What's New). The left-side brand
 /// button leads to `logoTarget`, which the page sets: the app's main page links
 /// to the portfolio home on matswiese.app, while its sub-pages use "/" (back up
 /// to the app page at this subdomain's root).
@@ -32,9 +32,9 @@ struct AppLayout: Layout {
         }
         Body {
             NavigationBar {
-                Link("Support", target: "/support")
                 Link("Privacy Policy", target: "/privacypolicy")
                 Link("Impressum", target: "/legalnotice")
+                Link("What's New", target: "/changelog")
             } logo: {
                 Link(target: logoTarget) {
                     Image(decorative: "/images/appiconLangSnips.png")
@@ -72,11 +72,11 @@ struct AppLayout: Layout {
                     .margin(.top, 30)
 
                     HStack(alignment: .center, spacing: 30) {
-                        Link("Support", target: "/support")
-                            .foregroundStyle(AppInfo.muted)
                         Link("Privacy Policy", target: "/privacypolicy")
                             .foregroundStyle(AppInfo.muted)
                         Link("Impressum", target: "/legalnotice")
+                            .foregroundStyle(AppInfo.muted)
+                        Link("What's New", target: "/changelog")
                             .foregroundStyle(AppInfo.muted)
                     }
                     .margin(.vertical, 20)

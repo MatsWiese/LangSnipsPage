@@ -47,8 +47,8 @@ struct LangSnipsSite: Site {
     var layout = AppLayout()
 
     @ElementBuilder<any StaticPage> var staticPages: [any StaticPage] {
-        Support()
         PrivacyPolicy()
         LegalNotice()
+        Changelog()
     }
 }

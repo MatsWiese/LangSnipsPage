@@ -152,6 +152,17 @@ struct LangSnips: StaticPage {
         .padding(.vertical, 40)
         .padding(.horizontal, 40)
 
+        // This page is the support URL in App Store Connect, so the address has to stay readable here.
+        Section {
+            Text("Questions or feedback?")
+                .font(.title3)
+                .foregroundStyle(AppInfo.accent)
+            PageText("Found a bug, miss something or need help? Write to me: [\(AppInfo.supportEmail)](mailto:\(AppInfo.supportEmail))")
+        }
+        .background("#000000")
+        .padding(.vertical, 20)
+        .padding(.horizontal, 40)
+
         Section {
             Text("Requires iOS 18.1 or iPadOS 18.1 or later. Languages are downloaded from Apple the first time you use them.")
                 .foregroundStyle(AppInfo.muted)
