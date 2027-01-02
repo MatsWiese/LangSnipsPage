@@ -21,19 +21,8 @@ struct LangSnips: StaticPage {
         Feature(title: "Made for everyone",    description: "Supports VoiceOver, large text, Reduce Motion and strong contrast. In English, German, Spanish and French.", icon: "universal-access"),
     ]
 
-    /// Put a picture at `Assets/images/headerimage.jpg` and the hero uses it, darkened so
-    /// the text stays readable. Without the file the hero shows a gradient.
-    var heroBackground: String {
-        let image = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()   // Pages
-            .deletingLastPathComponent()   // Sources
-            .deletingLastPathComponent()
-            .appendingPathComponent("Assets/images/headerimage.jpg")
-        guard FileManager.default.fileExists(atPath: image.path) else {
-            return "linear-gradient(160deg,#0b5a70 0%,#3b2358 60%,#16161a 100%)"
-        }
-        return "linear-gradient(rgba(20,20,28,0.6),rgba(20,20,28,0.6)),url('/images/headerimage.jpg')"
-    }
+    /// The photo is darkened evenly so the text stays readable.
+    let heroBackground = "linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),url('/images/headerimage.jpg')"
 
     var body: some HTML {
         // Hero: iPhone mockup + app info
@@ -98,7 +87,7 @@ struct LangSnips: StaticPage {
         }
         .style(.backgroundImage, heroBackground)
         .style(.backgroundSize, "cover")
-        .style(.backgroundPosition, "center")
+        .style(.backgroundPosition, "center 57%")
         .style(.borderRadius, "0 0 40px 40px")
         .style(.overflowX, "clip")
         .padding(.top, 80)

@@ -7,7 +7,7 @@ Built with the [Ignite static site generator](https://github.com/twostraws/Ignit
 - `Sources/Site.swift`: site definition and `AppInfo` (App Store link, support email, colours). An empty App Store link shows "Coming soon".
 - `Sources/Pages/`: home page (`LangSnips.swift`), `PrivacyPolicy`, `LegalNotice`, `Changelog` (What's New, same texts as `WhatsNewView` in the app).
 - `Includes/widget.html`: the example widget on the home page.
-- `Assets/images/`: app icon, iPhone frame, screenshot. Add `headerimage.jpg` there (landscape, about 2400 x 1400) to replace the gradient at the top. `Assets/CNAME` sets the custom domain.
+- `Assets/images/`: app icon, iPhone frame, screenshot and `headerimage.jpg`, the photo behind the top of the home page. `Assets/CNAME` sets the custom domain.
 
 Build locally with `swift run` (output in `Build/`), preview with `ignite run --preview`.
 A push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`).
