@@ -1,4 +1,5 @@
-<!-- The medium widget as the app draws it (Shared/WidgetCardView.swift): guess first, then the reveal. -->
+<!-- The medium widget as the app draws it (Shared/WidgetCardView.swift): guess first, then the reveal,
+     read aloud in the app's order: the word, the other languages, the meaning. -->
 <style>
   .ls-widget { width: 100%; max-width: 340px; height: 164px; margin: 0 auto; padding: 16px; border-radius: 24px; background: #1c1c1e; color: #fff; position: relative; }
   .ls-widget [hidden] { display: none !important; }
@@ -11,6 +12,8 @@
   .ls-meaning { margin-top: auto; font-size: 18px; font-weight: 600; font-style: italic; }
   .ls-button { border: 0; padding: 0; background: none; color: #3cd3fe; font-size: 32px; line-height: 1; border-radius: 50%; }
   .ls-button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .ls-widget [lang] { transition: color 0.15s; }
+  .ls-widget .ls-speaking { color: #3cd3fe; }
   .ls-reveal .ls-button { position: absolute; top: 14px; right: 16px; color: #aeaeb2; font-size: 28px; }
 </style>
 <div class="ls-widget" role="group" aria-label="Example widget">
@@ -28,17 +31,64 @@
       <span>🇯🇵 <span lang="ja">ありがとう</span></span>
       <span>🇩🇪 <span lang="de">Danke</span></span>
     </div>
-    <span class="ls-meaning">Thank you</span>
+    <span class="ls-meaning" lang="en">Thank you</span>
   </div>
 </div>
 <script>
   (function () {
     var guess = document.querySelector('.ls-guess'), reveal = document.querySelector('.ls-reveal');
+    var lines = Array.from(reveal.querySelectorAll('[lang]'));
+    var synth = window.speechSynthesis;
+    var reading = [];   // also keeps the utterances alive, Chrome can drop them mid-read otherwise
+
+    // The region to prefer per language, and Apple's standard voice. Without the name,
+    // Macs can answer with one of their novelty voices.
+    var preferred = {
+      fr: ['fr-FR', 'Thomas'], es: ['es-ES', 'Mónica'], it: ['it-IT', 'Alice'],
+      ja: ['ja-JP', 'Kyoko'], de: ['de-DE', 'Anna'], en: ['en-US', 'Samantha']
+    };
+
+    // Only voices on the device itself: the others send the text to a server, and the
+    // privacy policy says nothing about that.
+    function voiceFor(lang) {
+      var region = preferred[lang][0], name = preferred[lang][1];
+      function tag(voice) { return voice.lang.replace('_', '-'); }
+      var voices = synth.getVoices().filter(function (v) { return v.localService && tag(v).split('-')[0] === lang; });
+      var regional = voices.filter(function (v) { return tag(v) === region; });
+      return regional.find(function (v) { return v.name.indexOf(name) === 0; }) || regional[0] || voices[0];
+    }
+
+    function stop() {
+      reading = [];
+      if (synth) synth.cancel();
+      lines.forEach(function (line) { line.classList.remove('ls-speaking'); });
+    }
+
+    function read() {
+      stop();
+      if (!synth) return;
+      lines.forEach(function (line) {
+        var voice = voiceFor(line.lang);
+        if (!voice) return;   // no voice for this language: skip it
+        var utterance = new SpeechSynthesisUtterance(line.textContent);
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+        utterance.onstart = function () { if (reading.includes(utterance)) line.classList.add('ls-speaking'); };
+        utterance.onend = utterance.onerror = function () { line.classList.remove('ls-speaking'); };
+        reading.push(utterance);
+        synth.speak(utterance);
+      });
+    }
+
     function show(isRevealed) {
       guess.hidden = isRevealed;
       reveal.hidden = !isRevealed;
       (isRevealed ? reveal.querySelector('.ls-word') : guess.querySelector('button')).focus({ preventScroll: true });
+      if (isRevealed) read(); else stop();
     }
+
+    if (synth) synth.getVoices();   // some browsers only start loading their voices when asked
+    window.addEventListener('pagehide', stop);
     guess.querySelector('button').addEventListener('click', function () { show(true); });
     reveal.querySelector('button').addEventListener('click', function () { show(false); });
   })();
