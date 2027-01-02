@@ -102,7 +102,7 @@ struct LangSnips: StaticPage {
                         .foregroundStyle(AppInfo.accent)
                     Text("The widget shows you one word in one of your languages. Do you know what it means? Tap play to reveal the meaning and hear the translations, without opening the app.")
                         .foregroundStyle(.light)
-                    Text("Try it with this example and turn your sound on. The voices come from your device.")
+                    Text("Try it with this example (turn your sound on).")
                         .foregroundStyle(AppInfo.muted)
                 }
                 .width(6)
